@@ -1,0 +1,687 @@
+{
+  "project": "StudentMind AI",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-26T13:26:42.321783+00:00",
+  "selection_criterion": "Highest 5-fold StratifiedGroupKFold CV Macro F1-score (grouped by id_student)",
+  "selected_model_slug": "xgboost",
+  "selected_model_name": "XGBoost",
+  "imbalance_strategy": "balanced_sample_weights",
+  "class_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "target_mapping": {
+    "Low": "OULAD final_result in ['Distinction', 'Pass']",
+    "Medium": "OULAD final_result == 'Fail'",
+    "High": "OULAD final_result == 'Withdrawn'"
+  },
+  "dataset": {
+    "name": "Open University Learning Analytics Dataset (OULAD)",
+    "doi": "10.6084/m9.figshare.5081998",
+    "landing_url": "https://analyse.kmi.open.ac.uk/open_dataset",
+    "total_enrollments": 32593,
+    "unique_students": 28785,
+    "train_enrollments": 26122,
+    "test_enrollments": 6471,
+    "student_overlap": 0
+  },
+  "features": {
+    "numeric": [
+      "avg_tma_score",
+      "avg_cma_score",
+      "avg_assessment_score",
+      "weighted_coursework_score",
+      "min_assessment_score",
+      "max_assessment_score",
+      "score_std",
+      "score_trend",
+      "num_assessments_submitted",
+      "num_tma_submitted",
+      "num_cma_submitted",
+      "submission_completion_rate",
+      "late_submission_rate",
+      "num_of_prev_attempts",
+      "vle_active_days",
+      "vle_total_clicks",
+      "vle_clicks_per_active_day"
+    ],
+    "categorical": [
+      "code_module"
+    ],
+    "all": [
+      "avg_tma_score",
+      "avg_cma_score",
+      "avg_assessment_score",
+      "weighted_coursework_score",
+      "min_assessment_score",
+      "max_assessment_score",
+      "score_std",
+      "score_trend",
+      "num_assessments_submitted",
+      "num_tma_submitted",
+      "num_cma_submitted",
+      "submission_completion_rate",
+      "late_submission_rate",
+      "num_of_prev_attempts",
+      "vle_active_days",
+      "vle_total_clicks",
+      "vle_clicks_per_active_day",
+      "code_module"
+    ],
+    "excluded_for_leakage_prevention": [
+      "final_result",
+      "date_unregistration",
+      "Exam assessments"
+    ],
+    "vle_mapping_note": "When raw VLE click logs are unavailable at inference time, practice frequency (sessions/week) is transparently scaled using training-set VLE active-day and click-rate distributions. This approximation is surfaced in the API response."
+  },
+  "reference_stats": {
+    "vle_active_days_p10": 0.0,
+    "vle_active_days_p25": 10.0,
+    "vle_active_days_p50": 40.0,
+    "vle_active_days_p75": 85.0,
+    "vle_active_days_p90": 136.0,
+    "vle_active_days_p95": 167.0,
+    "vle_clicks_per_active_day_median": 16.32,
+    "expected_coursework_by_module": {
+      "AAA": 5.0,
+      "BBB": 11.0,
+      "CCC": 8.0,
+      "DDD": 6.0,
+      "EEE": 4.0,
+      "FFF": 12.0,
+      "GGG": 9.0
+    },
+    "global_expected_coursework_median": 9.0,
+    "known_modules": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "feature_medians": {
+      "avg_tma_score": 73.4,
+      "avg_cma_score": 82.7143,
+      "avg_assessment_score": 76.2727,
+      "weighted_coursework_score": 73.8758,
+      "min_assessment_score": 60.0,
+      "max_assessment_score": 92.0,
+      "score_std": 8.4036,
+      "score_trend": 0.0,
+      "num_assessments_submitted": 5.0,
+      "num_tma_submitted": 3.0,
+      "num_cma_submitted": 0.0,
+      "submission_completion_rate": 0.8,
+      "late_submission_rate": 0.0,
+      "num_of_prev_attempts": 0.0,
+      "vle_active_days": 40.0,
+      "vle_total_clicks": 600.0,
+      "vle_clicks_per_active_day": 15.0
+    },
+    "numeric_features_summary": {
+      "avg_tma_score": {
+        "mean": 71.241,
+        "std": 15.916,
+        "min": 0.0,
+        "median": 73.4,
+        "max": 100.0
+      },
+      "avg_cma_score": {
+        "mean": 79.18,
+        "std": 17.207,
+        "min": 0.0,
+        "median": 82.714,
+        "max": 100.0
+      },
+      "avg_assessment_score": {
+        "mean": 73.039,
+        "std": 16.382,
+        "min": 0.0,
+        "median": 76.273,
+        "max": 100.0
+      },
+      "weighted_coursework_score": {
+        "mean": 71.137,
+        "std": 16.836,
+        "min": 0.0,
+        "median": 73.876,
+        "max": 100.0
+      },
+      "min_assessment_score": {
+        "mean": 56.328,
+        "std": 22.3,
+        "min": 0.0,
+        "median": 60.0,
+        "max": 100.0
+      },
+      "max_assessment_score": {
+        "mean": 86.522,
+        "std": 17.093,
+        "min": 0.0,
+        "median": 92.0,
+        "max": 100.0
+      },
+      "score_std": {
+        "mean": 9.376,
+        "std": 8.829,
+        "min": 0.0,
+        "median": 8.404,
+        "max": 65.761
+      },
+      "score_trend": {
+        "mean": -1.429,
+        "std": 13.641,
+        "min": -90.0,
+        "median": 0.0,
+        "max": 100.0
+      },
+      "num_assessments_submitted": {
+        "mean": 5.176,
+        "std": 4.246,
+        "min": 0.0,
+        "median": 5.0,
+        "max": 13.0
+      },
+      "num_tma_submitted": {
+        "mean": 3.015,
+        "std": 2.201,
+        "min": 0.0,
+        "median": 3.0,
+        "max": 6.0
+      },
+      "num_cma_submitted": {
+        "mean": 2.161,
+        "std": 2.704,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 7.0
+      },
+      "submission_completion_rate": {
+        "mean": 0.597,
+        "std": 0.421,
+        "min": 0.0,
+        "median": 0.8,
+        "max": 1.0
+      },
+      "late_submission_rate": {
+        "mean": 0.245,
+        "std": 0.32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "num_of_prev_attempts": {
+        "mean": 0.164,
+        "std": 0.482,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 6.0
+      },
+      "vle_active_days": {
+        "mean": 55.381,
+        "std": 54.535,
+        "min": 0.0,
+        "median": 40.0,
+        "max": 286.0
+      },
+      "vle_total_clicks": {
+        "mean": 1211.318,
+        "std": 1689.055,
+        "min": 0.0,
+        "median": 600.0,
+        "max": 24139.0
+      },
+      "vle_clicks_per_active_day": {
+        "mean": 17.033,
+        "std": 12.364,
+        "min": 0.0,
+        "median": 15.0,
+        "max": 221.2
+      }
+    }
+  },
+  "best_model_cv_summary": {
+    "accuracy": {
+      "mean": 0.7858,
+      "std": 0.006,
+      "folds": [
+        0.7913,
+        0.7787,
+        0.7787,
+        0.7881,
+        0.7922
+      ]
+    },
+    "precision_macro": {
+      "mean": 0.7348,
+      "std": 0.007,
+      "folds": [
+        0.7388,
+        0.7277,
+        0.725,
+        0.7397,
+        0.7426
+      ]
+    },
+    "recall_macro": {
+      "mean": 0.7339,
+      "std": 0.0063,
+      "folds": [
+        0.7362,
+        0.728,
+        0.7249,
+        0.74,
+        0.7404
+      ]
+    },
+    "f1_macro": {
+      "mean": 0.7342,
+      "std": 0.0066,
+      "folds": [
+        0.7371,
+        0.7278,
+        0.7249,
+        0.7399,
+        0.7414
+      ]
+    },
+    "f1_weighted": {
+      "mean": 0.7849,
+      "std": 0.0052,
+      "folds": [
+        0.7882,
+        0.7792,
+        0.7779,
+        0.7883,
+        0.7907
+      ]
+    }
+  },
+  "best_model_test_metrics": {
+    "accuracy": 0.7852,
+    "precision_macro": 0.736,
+    "recall_macro": 0.7357,
+    "f1_macro": 0.7357,
+    "precision_weighted": 0.7828,
+    "recall_weighted": 0.7852,
+    "f1_weighted": 0.7839,
+    "confusion_matrix": [
+      [
+        2827,
+        233,
+        13
+      ],
+      [
+        238,
+        740,
+        465
+      ],
+      [
+        27,
+        414,
+        1514
+      ]
+    ],
+    "class_labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "per_class": {
+      "Low": {
+        "precision": 0.9143,
+        "recall": 0.9199,
+        "f1_score": 0.9171,
+        "support": 3073
+      },
+      "Medium": {
+        "precision": 0.5335,
+        "recall": 0.5128,
+        "f1_score": 0.523,
+        "support": 1443
+      },
+      "High": {
+        "precision": 0.76,
+        "recall": 0.7744,
+        "f1_score": 0.7672,
+        "support": 1955
+      }
+    },
+    "roc_auc_ovr_macro": 0.9115,
+    "log_loss": 0.4583,
+    "mean_max_confidence": 0.7874
+  },
+  "feature_importance": [
+    {
+      "feature": "submission_completion_rate",
+      "importance": 0.41871,
+      "normalized_pct": 41.87
+    },
+    {
+      "feature": "num_assessments_submitted",
+      "importance": 0.09731,
+      "normalized_pct": 9.73
+    },
+    {
+      "feature": "module_GGG",
+      "importance": 0.07022,
+      "normalized_pct": 7.02
+    },
+    {
+      "feature": "module_CCC",
+      "importance": 0.04946,
+      "normalized_pct": 4.95
+    },
+    {
+      "feature": "num_cma_submitted",
+      "importance": 0.04597,
+      "normalized_pct": 4.6
+    },
+    {
+      "feature": "weighted_coursework_score",
+      "importance": 0.03905,
+      "normalized_pct": 3.9
+    },
+    {
+      "feature": "num_tma_submitted",
+      "importance": 0.03298,
+      "normalized_pct": 3.3
+    },
+    {
+      "feature": "avg_assessment_score",
+      "importance": 0.02262,
+      "normalized_pct": 2.26
+    },
+    {
+      "feature": "module_FFF",
+      "importance": 0.02178,
+      "normalized_pct": 2.18
+    },
+    {
+      "feature": "module_EEE",
+      "importance": 0.02157,
+      "normalized_pct": 2.16
+    },
+    {
+      "feature": "module_DDD",
+      "importance": 0.01929,
+      "normalized_pct": 1.93
+    },
+    {
+      "feature": "vle_active_days",
+      "importance": 0.01706,
+      "normalized_pct": 1.71
+    },
+    {
+      "feature": "module_BBB",
+      "importance": 0.01622,
+      "normalized_pct": 1.62
+    },
+    {
+      "feature": "module_AAA",
+      "importance": 0.01333,
+      "normalized_pct": 1.33
+    },
+    {
+      "feature": "vle_total_clicks",
+      "importance": 0.0125,
+      "normalized_pct": 1.25
+    },
+    {
+      "feature": "avg_tma_score",
+      "importance": 0.01245,
+      "normalized_pct": 1.25
+    },
+    {
+      "feature": "num_of_prev_attempts",
+      "importance": 0.01185,
+      "normalized_pct": 1.19
+    },
+    {
+      "feature": "avg_cma_score",
+      "importance": 0.01172,
+      "normalized_pct": 1.17
+    },
+    {
+      "feature": "late_submission_rate",
+      "importance": 0.01172,
+      "normalized_pct": 1.17
+    },
+    {
+      "feature": "min_assessment_score",
+      "importance": 0.01112,
+      "normalized_pct": 1.11
+    }
+  ],
+  "shap_available": true,
+  "shap_explainer_type": "TreeExplainer",
+  "shap_global_importance": [
+    {
+      "feature": "submission_completion_rate",
+      "mean_abs_shap": 1.3321
+    },
+    {
+      "feature": "vle_active_days",
+      "mean_abs_shap": 0.26606
+    },
+    {
+      "feature": "weighted_coursework_score",
+      "mean_abs_shap": 0.20949
+    },
+    {
+      "feature": "num_assessments_submitted",
+      "mean_abs_shap": 0.16645
+    },
+    {
+      "feature": "num_tma_submitted",
+      "mean_abs_shap": 0.15313
+    },
+    {
+      "feature": "vle_total_clicks",
+      "mean_abs_shap": 0.12234
+    },
+    {
+      "feature": "num_cma_submitted",
+      "mean_abs_shap": 0.09517
+    },
+    {
+      "feature": "avg_assessment_score",
+      "mean_abs_shap": 0.0919
+    },
+    {
+      "feature": "vle_clicks_per_active_day",
+      "mean_abs_shap": 0.07081
+    },
+    {
+      "feature": "score_std",
+      "mean_abs_shap": 0.06955
+    },
+    {
+      "feature": "late_submission_rate",
+      "mean_abs_shap": 0.06552
+    },
+    {
+      "feature": "score_trend",
+      "mean_abs_shap": 0.0629
+    },
+    {
+      "feature": "avg_tma_score",
+      "mean_abs_shap": 0.0588
+    },
+    {
+      "feature": "max_assessment_score",
+      "mean_abs_shap": 0.05442
+    },
+    {
+      "feature": "module_CCC",
+      "mean_abs_shap": 0.05327
+    },
+    {
+      "feature": "module_DDD",
+      "mean_abs_shap": 0.04819
+    },
+    {
+      "feature": "min_assessment_score",
+      "mean_abs_shap": 0.04555
+    },
+    {
+      "feature": "module_GGG",
+      "mean_abs_shap": 0.04497
+    },
+    {
+      "feature": "avg_cma_score",
+      "mean_abs_shap": 0.03617
+    },
+    {
+      "feature": "module_FFF",
+      "mean_abs_shap": 0.03123
+    }
+  ],
+  "models_compared": [
+    {
+      "slug": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "selected": false,
+      "imbalance_strategy": "class_weight='balanced'",
+      "training_and_cv_seconds": 18.7,
+      "cv_accuracy_mean": 0.7712,
+      "cv_f1_macro_mean": 0.7228,
+      "cv_f1_macro_std": 0.0052,
+      "test_accuracy": 0.7744,
+      "test_precision_macro": 0.7283,
+      "test_recall_macro": 0.7271,
+      "test_f1_macro": 0.7275,
+      "test_f1_weighted": 0.7755,
+      "test_roc_auc_ovr_macro": 0.9052
+    },
+    {
+      "slug": "decision_tree",
+      "display_name": "Decision Tree",
+      "selected": false,
+      "imbalance_strategy": "class_weight='balanced'",
+      "training_and_cv_seconds": 14.98,
+      "cv_accuracy_mean": 0.7646,
+      "cv_f1_macro_mean": 0.7155,
+      "cv_f1_macro_std": 0.0048,
+      "test_accuracy": 0.7616,
+      "test_precision_macro": 0.7176,
+      "test_recall_macro": 0.7187,
+      "test_f1_macro": 0.7177,
+      "test_f1_weighted": 0.7654,
+      "test_roc_auc_ovr_macro": 0.8953
+    },
+    {
+      "slug": "random_forest",
+      "display_name": "Random Forest",
+      "selected": false,
+      "imbalance_strategy": "class_weight='balanced_subsample'",
+      "training_and_cv_seconds": 36.9,
+      "cv_accuracy_mean": 0.7898,
+      "cv_f1_macro_mean": 0.734,
+      "cv_f1_macro_std": 0.0061,
+      "test_accuracy": 0.7869,
+      "test_precision_macro": 0.7347,
+      "test_recall_macro": 0.7326,
+      "test_f1_macro": 0.7329,
+      "test_f1_weighted": 0.7828,
+      "test_roc_auc_ovr_macro": 0.9122
+    },
+    {
+      "slug": "xgboost",
+      "display_name": "XGBoost",
+      "selected": true,
+      "imbalance_strategy": "balanced_sample_weights",
+      "training_and_cv_seconds": 45.95,
+      "cv_accuracy_mean": 0.7858,
+      "cv_f1_macro_mean": 0.7342,
+      "cv_f1_macro_std": 0.0066,
+      "test_accuracy": 0.7852,
+      "test_precision_macro": 0.736,
+      "test_recall_macro": 0.7357,
+      "test_f1_macro": 0.7357,
+      "test_f1_weighted": 0.7839,
+      "test_roc_auc_ovr_macro": 0.9115
+    }
+  ],
+  "ablation_coursework_only": {
+    "experiment": "Coursework-only ablation (excluding VLE clickstream features)",
+    "model": "XGBoost",
+    "num_numeric_features": 14,
+    "features_used": [
+      "avg_tma_score",
+      "avg_cma_score",
+      "avg_assessment_score",
+      "weighted_coursework_score",
+      "min_assessment_score",
+      "max_assessment_score",
+      "score_std",
+      "score_trend",
+      "num_assessments_submitted",
+      "num_tma_submitted",
+      "num_cma_submitted",
+      "submission_completion_rate",
+      "late_submission_rate",
+      "num_of_prev_attempts",
+      "code_module"
+    ],
+    "test_metrics": {
+      "accuracy": 0.7804,
+      "precision_macro": 0.7309,
+      "recall_macro": 0.7311,
+      "f1_macro": 0.7309,
+      "precision_weighted": 0.7786,
+      "recall_weighted": 0.7804,
+      "f1_weighted": 0.7795,
+      "confusion_matrix": [
+        [
+          2810,
+          238,
+          25
+        ],
+        [
+          245,
+          733,
+          465
+        ],
+        [
+          23,
+          425,
+          1507
+        ]
+      ],
+      "class_labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "per_class": {
+        "Low": {
+          "precision": 0.9129,
+          "recall": 0.9144,
+          "f1_score": 0.9137,
+          "support": 3073
+        },
+        "Medium": {
+          "precision": 0.5251,
+          "recall": 0.508,
+          "f1_score": 0.5164,
+          "support": 1443
+        },
+        "High": {
+          "precision": 0.7546,
+          "recall": 0.7708,
+          "f1_score": 0.7627,
+          "support": 1955
+        }
+      },
+      "roc_auc_ovr_macro": 0.907,
+      "log_loss": 0.4698,
+      "mean_max_confidence": 0.777
+    }
+  },
+  "total_pipeline_seconds": 140.74
+}

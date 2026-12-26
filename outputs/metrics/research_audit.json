@@ -1,0 +1,336 @@
+{
+  "generated_at_utc": "2026-12-26T13:49:43.365620+00:00",
+  "novelty_framing": {
+    "claim_honesty": "StudentMind AI does NOT claim a novel machine learning algorithm. Its research contribution lies in the integrated, leakage-free diagnostic framework.",
+    "contributions": [
+      "Dual-layer architecture separating OULAD course-level ML risk prediction from submitted topic-level diagnosis.",
+      "Strict leakage prevention: exam exclusion, withdrawal-date removal, and verified zero student overlap via GroupShuffleSplit + 5-fold StratifiedGroupKFold.",
+      "Evidence-based diagnosis covering Topic Weakness, Repeated Mistakes, Inconsistent Practice, and Revision Requirement with quantitative citations.",
+      "Local and global SHAP (TreeExplainer) explainability wired directly into the live FastAPI inference response and React UI.",
+      "Deterministic, hallucination-free personalized recommendation engine mapped directly to identified evidence.",
+      "Built-in anonymized Pre-test -> Intervention -> Post-test human evaluation and statistical learning-gain module (status PENDING real cohort)."
+    ]
+  },
+  "validation_integrity": {
+    "split_strategy": "GroupShuffleSplit(group='id_student')",
+    "cv_strategy": "5-fold StratifiedGroupKFold (grouped by id_student)",
+    "train_rows": 26122,
+    "test_rows": 6471,
+    "train_unique_students": 23028,
+    "test_unique_students": 5757,
+    "student_overlap_count": 0,
+    "excluded_leakage_columns": [
+      "final_result",
+      "date_unregistration",
+      "Exam assessments"
+    ]
+  },
+  "per_class_model_comparison": [
+    {
+      "slug": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "per_class": {
+        "Low": {
+          "precision": 0.9107,
+          "recall": 0.9131,
+          "f1_score": 0.9119,
+          "support": 3073
+        },
+        "Medium": {
+          "precision": 0.5099,
+          "recall": 0.5357,
+          "f1_score": 0.5225,
+          "support": 1443
+        },
+        "High": {
+          "precision": 0.7641,
+          "recall": 0.7325,
+          "f1_score": 0.748,
+          "support": 1955
+        }
+      },
+      "confusion_matrix": [
+        [
+          2806,
+          251,
+          16
+        ],
+        [
+          244,
+          773,
+          426
+        ],
+        [
+          31,
+          492,
+          1432
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.9052,
+      "log_loss": 0.4946
+    },
+    {
+      "slug": "decision_tree",
+      "display_name": "Decision Tree",
+      "per_class": {
+        "Low": {
+          "precision": 0.9134,
+          "recall": 0.8786,
+          "f1_score": 0.8957,
+          "support": 3073
+        },
+        "Medium": {
+          "precision": 0.4813,
+          "recall": 0.526,
+          "f1_score": 0.5026,
+          "support": 1443
+        },
+        "High": {
+          "precision": 0.758,
+          "recall": 0.7514,
+          "f1_score": 0.7547,
+          "support": 1955
+        }
+      },
+      "confusion_matrix": [
+        [
+          2700,
+          355,
+          18
+        ],
+        [
+          233,
+          759,
+          451
+        ],
+        [
+          23,
+          463,
+          1469
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.8953,
+      "log_loss": 0.7008
+    },
+    {
+      "slug": "random_forest",
+      "display_name": "Random Forest",
+      "per_class": {
+        "Low": {
+          "precision": 0.9075,
+          "recall": 0.9323,
+          "f1_score": 0.9197,
+          "support": 3073
+        },
+        "Medium": {
+          "precision": 0.5424,
+          "recall": 0.483,
+          "f1_score": 0.511,
+          "support": 1443
+        },
+        "High": {
+          "precision": 0.7541,
+          "recall": 0.7826,
+          "f1_score": 0.7681,
+          "support": 1955
+        }
+      },
+      "confusion_matrix": [
+        [
+          2865,
+          188,
+          20
+        ],
+        [
+          267,
+          697,
+          479
+        ],
+        [
+          25,
+          400,
+          1530
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.9122,
+      "log_loss": 0.4559
+    },
+    {
+      "slug": "xgboost",
+      "display_name": "XGBoost",
+      "per_class": {
+        "Low": {
+          "precision": 0.9143,
+          "recall": 0.9199,
+          "f1_score": 0.9171,
+          "support": 3073
+        },
+        "Medium": {
+          "precision": 0.5335,
+          "recall": 0.5128,
+          "f1_score": 0.523,
+          "support": 1443
+        },
+        "High": {
+          "precision": 0.76,
+          "recall": 0.7744,
+          "f1_score": 0.7672,
+          "support": 1955
+        }
+      },
+      "confusion_matrix": [
+        [
+          2827,
+          233,
+          13
+        ],
+        [
+          238,
+          740,
+          465
+        ],
+        [
+          27,
+          414,
+          1514
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.9115,
+      "log_loss": 0.4583
+    }
+  ],
+  "ablation_study": {
+    "model": "XGBoost",
+    "coursework_only_features": 14,
+    "coursework_plus_vle_features": 17,
+    "coursework_only": {
+      "accuracy": 0.7804,
+      "precision_macro": 0.7309,
+      "recall_macro": 0.7311,
+      "f1_macro": 0.7309,
+      "f1_weighted": 0.7795,
+      "roc_auc_ovr_macro": 0.907,
+      "log_loss": 0.4698
+    },
+    "coursework_plus_vle": {
+      "accuracy": 0.7852,
+      "precision_macro": 0.736,
+      "recall_macro": 0.7357,
+      "f1_macro": 0.7357,
+      "f1_weighted": 0.7839,
+      "roc_auc_ovr_macro": 0.9115,
+      "log_loss": 0.4583
+    },
+    "delta_vle_added": {
+      "accuracy": 0.0048,
+      "precision_macro": 0.0051,
+      "recall_macro": 0.0046,
+      "f1_macro": 0.0048,
+      "f1_weighted": 0.0044,
+      "roc_auc_ovr_macro": 0.0045,
+      "log_loss": -0.0115
+    }
+  },
+  "recommendation_evaluation": {
+    "benchmark_type": "SYNTHETIC DIAGNOSTIC VERIFICATION ONLY (NOT real student effectiveness)",
+    "scenarios_evaluated": 5,
+    "diagnosis_coverage_rate": 1.0,
+    "findings_evidence_traceability_rate": 1.0,
+    "recommendations_evidence_traceability_rate": 1.0,
+    "recommendation_consistency_rate": 1.0,
+    "topic_relevance_rate": 1.0,
+    "recommendation_usefulness_human_rating": "PENDING_HUMAN_VALIDATION",
+    "per_scenario": [
+      {
+        "scenario_id": "good_performance",
+        "label": "Good Performance",
+        "ml_predicted_risk": "Low",
+        "expected_categories": [],
+        "detected_categories": [],
+        "expected_coverage_ok": true,
+        "deterministic_consistent": true,
+        "findings_count": 0,
+        "recommendations_count": 1
+      },
+      {
+        "scenario_id": "topic_weakness",
+        "label": "Topic Weakness",
+        "ml_predicted_risk": "Low",
+        "expected_categories": [
+          "Topic Weakness"
+        ],
+        "detected_categories": [
+          "Repeated Mistakes",
+          "Revision Requirement",
+          "Topic Weakness"
+        ],
+        "expected_coverage_ok": true,
+        "deterministic_consistent": true,
+        "findings_count": 3,
+        "recommendations_count": 3
+      },
+      {
+        "scenario_id": "repeated_mistakes",
+        "label": "Repeated Mistakes",
+        "ml_predicted_risk": "Medium",
+        "expected_categories": [
+          "Repeated Mistakes"
+        ],
+        "detected_categories": [
+          "Inconsistent Practice",
+          "Repeated Mistakes",
+          "Revision Requirement",
+          "Topic Weakness"
+        ],
+        "expected_coverage_ok": true,
+        "deterministic_consistent": true,
+        "findings_count": 8,
+        "recommendations_count": 8
+      },
+      {
+        "scenario_id": "inconsistent_practice",
+        "label": "Inconsistent Practice",
+        "ml_predicted_risk": "Medium",
+        "expected_categories": [
+          "Inconsistent Practice"
+        ],
+        "detected_categories": [
+          "Inconsistent Practice",
+          "Repeated Mistakes",
+          "Revision Requirement",
+          "Topic Weakness"
+        ],
+        "expected_coverage_ok": true,
+        "deterministic_consistent": true,
+        "findings_count": 6,
+        "recommendations_count": 6
+      },
+      {
+        "scenario_id": "high_learning_risk",
+        "label": "High Learning Risk",
+        "ml_predicted_risk": "High",
+        "expected_categories": [
+          "Inconsistent Practice",
+          "Repeated Mistakes",
+          "Revision Requirement",
+          "Topic Weakness"
+        ],
+        "detected_categories": [
+          "Inconsistent Practice",
+          "Repeated Mistakes",
+          "Revision Requirement",
+          "Topic Weakness"
+        ],
+        "expected_coverage_ok": true,
+        "deterministic_consistent": true,
+        "findings_count": 8,
+        "recommendations_count": 8
+      }
+    ]
+  },
+  "llm_validation_status": {
+    "status": "NOT_APPLICABLE",
+    "llm_used": false,
+    "reason": "Codebase inspection verified zero Gemini, OpenAI, Anthropic, Groq, or other LLM dependencies. Predictions use the local OULAD-trained XGBoost pipeline, and recommendations use deterministic evidence-linked rules. No LLM-generated quizzes exist."
+  }
+}

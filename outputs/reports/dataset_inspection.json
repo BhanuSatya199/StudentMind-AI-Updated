@@ -1,0 +1,240 @@
+{
+  "dataset": "Open University Learning Analytics Dataset (OULAD)",
+  "raw_dir": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\studentmind_fresh\\education_diagnosis_ai\\data\\raw",
+  "tables": {
+    "courses.csv": {
+      "rows": 22,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "module_presentation_length"
+      ],
+      "num_columns": 3,
+      "dtypes": {
+        "code_module": "str",
+        "code_presentation": "str",
+        "module_presentation_length": "int64"
+      },
+      "missing_values": {
+        "code_module": 0,
+        "code_presentation": 0,
+        "module_presentation_length": 0
+      },
+      "duplicate_rows": 0,
+      "size_mb": 0.0
+    },
+    "studentInfo.csv": {
+      "rows": 32593,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "disability",
+        "final_result"
+      ],
+      "num_columns": 12,
+      "dtypes": {
+        "code_module": "str",
+        "code_presentation": "str",
+        "id_student": "int64",
+        "gender": "str",
+        "region": "str",
+        "highest_education": "str",
+        "imd_band": "str",
+        "age_band": "str",
+        "num_of_prev_attempts": "int64",
+        "studied_credits": "int64",
+        "disability": "str",
+        "final_result": "str"
+      },
+      "missing_values": {
+        "code_module": 0,
+        "code_presentation": 0,
+        "id_student": 0,
+        "gender": 0,
+        "region": 0,
+        "highest_education": 0,
+        "imd_band": 1111,
+        "age_band": 0,
+        "num_of_prev_attempts": 0,
+        "studied_credits": 0,
+        "disability": 0,
+        "final_result": 0
+      },
+      "duplicate_rows": 0,
+      "size_mb": 3.3,
+      "unique_students": 28785,
+      "unique_modules": [
+        "AAA",
+        "BBB",
+        "CCC",
+        "DDD",
+        "EEE",
+        "FFF",
+        "GGG"
+      ],
+      "final_result_distribution": {
+        "Pass": 12361,
+        "Withdrawn": 10156,
+        "Fail": 7052,
+        "Distinction": 3024
+      },
+      "mapped_risk_distribution": {
+        "Low (Distinction/Pass)": 15385,
+        "Medium (Fail)": 7052,
+        "High (Withdrawn)": 10156
+      },
+      "students_with_multiple_enrollments": 3538
+    },
+    "studentRegistration.csv": {
+      "rows": 32593,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "date_registration",
+        "date_unregistration"
+      ],
+      "num_columns": 5,
+      "dtypes": {
+        "code_module": "str",
+        "code_presentation": "str",
+        "id_student": "int64",
+        "date_registration": "float64",
+        "date_unregistration": "float64"
+      },
+      "missing_values": {
+        "code_module": 0,
+        "code_presentation": 0,
+        "id_student": 0,
+        "date_registration": 45,
+        "date_unregistration": 22521
+      },
+      "duplicate_rows": 0,
+      "size_mb": 1.06
+    },
+    "assessments.csv": {
+      "rows": 206,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_assessment",
+        "assessment_type",
+        "date",
+        "weight"
+      ],
+      "num_columns": 6,
+      "dtypes": {
+        "code_module": "str",
+        "code_presentation": "str",
+        "id_assessment": "int64",
+        "assessment_type": "str",
+        "date": "float64",
+        "weight": "float64"
+      },
+      "missing_values": {
+        "code_module": 0,
+        "code_presentation": 0,
+        "id_assessment": 0,
+        "assessment_type": 0,
+        "date": 11,
+        "weight": 0
+      },
+      "duplicate_rows": 0,
+      "size_mb": 0.01,
+      "assessment_type_counts": {
+        "TMA": 106,
+        "CMA": 76,
+        "Exam": 24
+      },
+      "coursework_assessments_excluding_exam": 182
+    },
+    "studentAssessment.csv": {
+      "rows": 173912,
+      "columns": [
+        "id_assessment",
+        "id_student",
+        "date_submitted",
+        "is_banked",
+        "score"
+      ],
+      "num_columns": 5,
+      "dtypes": {
+        "id_assessment": "int64",
+        "id_student": "int64",
+        "date_submitted": "int64",
+        "is_banked": "int64",
+        "score": "float64"
+      },
+      "missing_values": {
+        "id_assessment": 0,
+        "id_student": 0,
+        "date_submitted": 0,
+        "is_banked": 0,
+        "score": 173
+      },
+      "duplicate_rows": 0,
+      "size_mb": 5.43
+    },
+    "vle.csv": {
+      "rows": 6364,
+      "columns": [
+        "id_site",
+        "code_module",
+        "code_presentation",
+        "activity_type",
+        "week_from",
+        "week_to"
+      ],
+      "num_columns": 6,
+      "dtypes": {
+        "id_site": "int64",
+        "code_module": "str",
+        "code_presentation": "str",
+        "activity_type": "str",
+        "week_from": "float64",
+        "week_to": "float64"
+      },
+      "missing_values": {
+        "id_site": 0,
+        "code_module": 0,
+        "code_presentation": 0,
+        "activity_type": 0,
+        "week_from": 5243,
+        "week_to": 5243
+      },
+      "duplicate_rows": 0,
+      "size_mb": 0.25
+    },
+    "studentVle.csv": {
+      "rows": 10655280,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "id_site",
+        "date",
+        "sum_click"
+      ],
+      "num_columns": 6,
+      "missing_values": {
+        "code_module": 0,
+        "code_presentation": 0,
+        "id_student": 0,
+        "id_site": 0,
+        "date": 0,
+        "sum_click": 0
+      },
+      "unique_students_in_vle": 26074,
+      "total_vle_clicks": 39605099,
+      "size_mb": 432.81
+    }
+  }
+}

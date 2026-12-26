@@ -1,0 +1,50 @@
+{
+  "method": "VarianceThreshold + Mutual Information + Pairwise Pearson Correlation Pruning",
+  "fit_scope": "training_split_only (zero test leakage)",
+  "correlation_threshold": 0.96,
+  "variance_threshold": 1e-05,
+  "candidate_numeric_count": 17,
+  "low_variance_dropped": [],
+  "high_correlation_dropped": [],
+  "selected_numeric_features": [
+    "avg_tma_score",
+    "avg_cma_score",
+    "avg_assessment_score",
+    "weighted_coursework_score",
+    "min_assessment_score",
+    "max_assessment_score",
+    "score_std",
+    "score_trend",
+    "num_assessments_submitted",
+    "num_tma_submitted",
+    "num_cma_submitted",
+    "submission_completion_rate",
+    "late_submission_rate",
+    "num_of_prev_attempts",
+    "vle_active_days",
+    "vle_total_clicks",
+    "vle_clicks_per_active_day"
+  ],
+  "selected_categorical_features": [
+    "code_module"
+  ],
+  "mutual_information_scores": {
+    "submission_completion_rate": 0.51863,
+    "num_assessments_submitted": 0.42685,
+    "num_tma_submitted": 0.391,
+    "score_std": 0.37319,
+    "weighted_coursework_score": 0.36477,
+    "avg_assessment_score": 0.35251,
+    "vle_active_days": 0.33495,
+    "avg_tma_score": 0.32633,
+    "score_trend": 0.31669,
+    "vle_total_clicks": 0.2914,
+    "max_assessment_score": 0.27063,
+    "num_cma_submitted": 0.22201,
+    "vle_clicks_per_active_day": 0.16959,
+    "avg_cma_score": 0.1599,
+    "min_assessment_score": 0.14967,
+    "late_submission_rate": 0.11198,
+    "num_of_prev_attempts": 0.00798
+  }
+}

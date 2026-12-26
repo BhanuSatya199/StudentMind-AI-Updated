@@ -1,0 +1,168 @@
+{
+  "vle_active_days_p10": 0.0,
+  "vle_active_days_p25": 10.0,
+  "vle_active_days_p50": 40.0,
+  "vle_active_days_p75": 85.0,
+  "vle_active_days_p90": 136.0,
+  "vle_active_days_p95": 167.0,
+  "vle_clicks_per_active_day_median": 16.32,
+  "expected_coursework_by_module": {
+    "AAA": 5.0,
+    "BBB": 11.0,
+    "CCC": 8.0,
+    "DDD": 6.0,
+    "EEE": 4.0,
+    "FFF": 12.0,
+    "GGG": 9.0
+  },
+  "global_expected_coursework_median": 9.0,
+  "known_modules": [
+    "AAA",
+    "BBB",
+    "CCC",
+    "DDD",
+    "EEE",
+    "FFF",
+    "GGG"
+  ],
+  "feature_medians": {
+    "avg_tma_score": 73.4,
+    "avg_cma_score": 82.7143,
+    "avg_assessment_score": 76.2727,
+    "weighted_coursework_score": 73.8758,
+    "min_assessment_score": 60.0,
+    "max_assessment_score": 92.0,
+    "score_std": 8.4036,
+    "score_trend": 0.0,
+    "num_assessments_submitted": 5.0,
+    "num_tma_submitted": 3.0,
+    "num_cma_submitted": 0.0,
+    "submission_completion_rate": 0.8,
+    "late_submission_rate": 0.0,
+    "num_of_prev_attempts": 0.0,
+    "vle_active_days": 40.0,
+    "vle_total_clicks": 600.0,
+    "vle_clicks_per_active_day": 15.0
+  },
+  "numeric_features_summary": {
+    "avg_tma_score": {
+      "mean": 71.241,
+      "std": 15.916,
+      "min": 0.0,
+      "median": 73.4,
+      "max": 100.0
+    },
+    "avg_cma_score": {
+      "mean": 79.18,
+      "std": 17.207,
+      "min": 0.0,
+      "median": 82.714,
+      "max": 100.0
+    },
+    "avg_assessment_score": {
+      "mean": 73.039,
+      "std": 16.382,
+      "min": 0.0,
+      "median": 76.273,
+      "max": 100.0
+    },
+    "weighted_coursework_score": {
+      "mean": 71.137,
+      "std": 16.836,
+      "min": 0.0,
+      "median": 73.876,
+      "max": 100.0
+    },
+    "min_assessment_score": {
+      "mean": 56.328,
+      "std": 22.3,
+      "min": 0.0,
+      "median": 60.0,
+      "max": 100.0
+    },
+    "max_assessment_score": {
+      "mean": 86.522,
+      "std": 17.093,
+      "min": 0.0,
+      "median": 92.0,
+      "max": 100.0
+    },
+    "score_std": {
+      "mean": 9.376,
+      "std": 8.829,
+      "min": 0.0,
+      "median": 8.404,
+      "max": 65.761
+    },
+    "score_trend": {
+      "mean": -1.429,
+      "std": 13.641,
+      "min": -90.0,
+      "median": 0.0,
+      "max": 100.0
+    },
+    "num_assessments_submitted": {
+      "mean": 5.176,
+      "std": 4.246,
+      "min": 0.0,
+      "median": 5.0,
+      "max": 13.0
+    },
+    "num_tma_submitted": {
+      "mean": 3.015,
+      "std": 2.201,
+      "min": 0.0,
+      "median": 3.0,
+      "max": 6.0
+    },
+    "num_cma_submitted": {
+      "mean": 2.161,
+      "std": 2.704,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 7.0
+    },
+    "submission_completion_rate": {
+      "mean": 0.597,
+      "std": 0.421,
+      "min": 0.0,
+      "median": 0.8,
+      "max": 1.0
+    },
+    "late_submission_rate": {
+      "mean": 0.245,
+      "std": 0.32,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    "num_of_prev_attempts": {
+      "mean": 0.164,
+      "std": 0.482,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 6.0
+    },
+    "vle_active_days": {
+      "mean": 55.381,
+      "std": 54.535,
+      "min": 0.0,
+      "median": 40.0,
+      "max": 286.0
+    },
+    "vle_total_clicks": {
+      "mean": 1211.318,
+      "std": 1689.055,
+      "min": 0.0,
+      "median": 600.0,
+      "max": 24139.0
+    },
+    "vle_clicks_per_active_day": {
+      "mean": 17.033,
+      "std": 12.364,
+      "min": 0.0,
+      "median": 15.0,
+      "max": 221.2
+    }
+  }
+}

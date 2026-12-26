@@ -1,0 +1,33 @@
+{
+  "rows": 32593,
+  "columns": 31,
+  "unique_students": 28785,
+  "enrollments_with_zero_coursework_submissions": 6754,
+  "enrollments_with_zero_vle_clicks": 3365,
+  "risk_label_counts": {
+    "0_Low": 15385,
+    "1_Medium": 7052,
+    "2_High": 10156
+  },
+  "risk_label_percentages": {
+    "0_Low": 47.2,
+    "1_Medium": 21.64,
+    "2_High": 31.16
+  },
+  "missing_values_after_cleaning": {
+    "imd_band": 1111,
+    "date_registration": 45,
+    "avg_assessment_score": 6777,
+    "min_assessment_score": 6777,
+    "max_assessment_score": 6777,
+    "weighted_coursework_score": 6777,
+    "avg_tma_score": 7805,
+    "avg_cma_score": 17493
+  },
+  "leakage_checks": {
+    "exam_assessments_excluded": true,
+    "date_unregistration_excluded": true,
+    "final_result_used_only_for_target": true,
+    "score_imputation_deferred_to_train_fold": true
+  }
+}

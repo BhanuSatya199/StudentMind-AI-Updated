@@ -1,0 +1,20 @@
+{
+  "split_strategy": "GroupShuffleSplit(group='id_student')",
+  "test_size_requested": 0.2,
+  "random_state": 42,
+  "train_rows": 26122,
+  "test_rows": 6471,
+  "train_unique_students": 23028,
+  "test_unique_students": 5757,
+  "student_overlap_count": 0,
+  "train_class_distribution": {
+    "0": 12312,
+    "1": 5609,
+    "2": 8201
+  },
+  "test_class_distribution": {
+    "0": 3073,
+    "1": 1443,
+    "2": 1955
+  }
+}

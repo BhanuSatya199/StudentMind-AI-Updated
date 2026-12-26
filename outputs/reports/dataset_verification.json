@@ -1,0 +1,57 @@
+{
+  "raw_dir": "C:\\Users\\DELL\\.gemini\\antigravity\\scratch\\studentmind_fresh\\education_diagnosis_ai\\data\\raw",
+  "all_present": true,
+  "files": {
+    "courses.csv": {
+      "present": true,
+      "size_bytes": 526,
+      "size_mb": 0.001,
+      "header": "\"code_module\",\"code_presentation\",\"module_presentation_length\""
+    },
+    "studentInfo.csv": {
+      "present": true,
+      "size_bytes": 3461652,
+      "size_mb": 3.301,
+      "header": "\"code_module\",\"code_presentation\",\"id_student\",\"gender\",\"region\",\"highest_education\",\"imd_band\",\"age_band\",\"num_of_prev_attempts\",\"studied_credits\",\"disability\",\"final_result\""
+    },
+    "studentRegistration.csv": {
+      "present": true,
+      "size_bytes": 1109984,
+      "size_mb": 1.059,
+      "header": "\"code_module\",\"code_presentation\",\"id_student\",\"date_registration\",\"date_unregistration\""
+    },
+    "assessments.csv": {
+      "present": true,
+      "size_bytes": 8200,
+      "size_mb": 0.008,
+      "header": "\"code_module\",\"code_presentation\",\"id_assessment\",\"assessment_type\",\"date\",\"weight\""
+    },
+    "studentAssessment.csv": {
+      "present": true,
+      "size_bytes": 5690310,
+      "size_mb": 5.427,
+      "header": "\"id_assessment\",\"id_student\",\"date_submitted\",\"is_banked\",\"score\""
+    },
+    "vle.csv": {
+      "present": true,
+      "size_bytes": 260126,
+      "size_mb": 0.248,
+      "header": "\"id_site\",\"code_module\",\"code_presentation\",\"activity_type\",\"week_from\",\"week_to\""
+    },
+    "studentVle.csv": {
+      "present": true,
+      "size_bytes": 453836331,
+      "size_mb": 432.812,
+      "header": "\"code_module\",\"code_presentation\",\"id_student\",\"id_site\",\"date\",\"sum_click\""
+    }
+  },
+  "missing": [],
+  "download_metadata": {
+    "doi": "10.6084/m9.figshare.5081998",
+    "landing_page": "https://analyse.kmi.open.ac.uk/open_dataset",
+    "source_url": "https://ndownloader.figshare.com/files/8606371",
+    "downloaded_bytes": 46750706,
+    "md5": "7412686fd77cf0e0ee1e8c3e9b354308",
+    "md5_verified": true
+  }
+}

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+app/frontend/node_modules/
+app/frontend/.vite/
+npm-debug.log*
+
+# Raw large datasets (downloaded via setup.ps1 / download_oulad.py)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.part
+
+# Large processed CSVs (regenerated via ml.preprocessing.preprocess)
+data/processed/*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+# Secret files
+.env
+.env.*
+!.env.example
+
+# All Node dependencies
+node_modules/
+
+data/study/*.db
